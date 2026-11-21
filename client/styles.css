@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source "../client";
+body{background:#fafcf9;color:#172d25;font-family:Arial,Helvetica,sans-serif}button,a,input,select,textarea{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}input,textarea,select{max-width:100%}a:focus-visible,button:focus-visible{outline:3px solid #34d399;outline-offset:3px}img{max-width:100%}
+
+html{scroll-behavior:smooth}main{animation:appear .25s ease-out}input:focus,select:focus,textarea:focus{outline:2px solid #34d399;outline-offset:2px}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}main{animation:none}*{transition:none!important}}@media(max-width:480px){h1{overflow-wrap:anywhere}main{padding-left:1rem;padding-right:1rem}table{font-size:12px}}
