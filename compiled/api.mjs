@@ -159,7 +159,7 @@ export async function handle(req, env) {
         if (parts[0] === 'orders') {
             const u = auth();
             if (method === 'GET')
-                return json((await list('orders')).filter((x) => x.owner === u.id || x.ref === u.id || u.accountType === 'admin'));
+                return json((await items.find({ kind: 'orders', $or: [{ owner: u.id }, { ref: u.id }] }).sort({ createdAt: -1 }).toArray()).map(cleanDoc));
             if (method === 'POST' && parts.length === 1) {
                 const p = await item(required(b.product, 'Product'), 'products');
                 if (p.owner === u.id)
@@ -170,7 +170,7 @@ export async function handle(req, env) {
                 const stock = await items.findOneAndUpdate({ id: p.id, kind: 'products', quantity: { $gte: qty } }, { $inc: { quantity: -qty } }, { returnDocument: 'after' });
                 if (!stock)
                     fail('This product is out of stock', 409);
-                const data = { productId: p.id, name: p.name, price: p.price, quantity: qty, total: p.price * qty, address, buyerName: u.name, status: 'requested', payment: 'Arrange directly with seller; no online payment collected' };
+                const data = { productId: p.id, name: p.name, price: p.price, quantity: qty, total: p.price * qty, address: p.address || address, timeSlot: p.availability || txt(b.timeSlot, 60), collectionDate: txt(b.collectionDate, 10), sellerName: (await brief(p.owner))?.name, buyerName: u.name, status: 'requested', payment: 'Arrange directly with seller; no online payment collected' };
                 let order;
                 try {
                     order = await add('orders', u.id, data, p.owner);
@@ -184,9 +184,17 @@ export async function handle(req, env) {
             }
             if (method === 'PATCH') {
                 const order = await item(parts[1], 'orders');
-                const seller = order.ref === u.id || u.accountType === 'admin';
+                const seller = order.ref === u.id;
                 if (!seller && order.owner !== u.id)
                     fail('Not allowed', 403);
+                if (b.status === 'coming') {
+                    if (order.owner !== u.id || order.status !== 'accepted')
+                        fail('Only the buyer of an accepted order can announce arrival', 403);
+                    const changed = await items.updateOne({ id: order.id, status: 'accepted' }, { $set: { coming: true } });
+                    if (!changed.matchedCount)
+                        fail('Refresh this order', 409);
+                    return json({ success: true });
+                }
                 const target = b.status;
                 if (!['accepted', 'completed', 'cancelled'].includes(target) || (!seller && target !== 'cancelled'))
                     fail('Not allowed', 403);
@@ -317,7 +325,7 @@ export async function handle(req, env) {
                     const price = Number(b.price), quantity = Number(b.quantity || 1);
                     if (!Number.isFinite(price) || price < 0 || price > 10000000 || !Number.isInteger(quantity) || quantity < 1 || quantity > 10000)
                         fail('Enter a valid price and stock quantity');
-                    data = { name: required(b.name, 'Product name', 150), price, quantity, image: imageURL(b.image), description: txt(b.description), category: txt(b.category, 60), material: txt(b.material, 100) };
+                    data = { name: required(b.name, 'Product name', 150), price, quantity, image: imageURL(b.image), description: txt(b.description), category: txt(b.category, 60), listingType: ['Recycle', 'Reuse', 'Lend', 'Resell'].includes(b.listingType) ? b.listingType : 'Resell', material: txt(b.material, 100), address: txt(b.address, 500), availability: txt(b.availability, 60) };
                 }
                 if (kind === 'recyclers') {
                     if (!['admin', 'recycler', 'organization'].includes(u.accountType))

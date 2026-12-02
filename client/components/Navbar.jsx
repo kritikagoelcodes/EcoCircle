@@ -1,3 +1,4 @@
+import Bell from "./Bell";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { getUser, isLoggedIn } from "../api";
 
@@ -35,6 +36,7 @@ export default function Navbar() {
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:ml-4">
           {loggedIn ? <>
+            <Bell key={user?.id} userId={user?.id}/>
             <Link to="/profile" title={user?.name} className="grid h-10 w-10 place-items-center rounded-full bg-emerald-700 font-bold text-white">{user?.name?.[0]?.toUpperCase() || "A"}</Link>
             <button onClick={logout} className="hidden rounded-full border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 sm:block">Logout</button>
           </> : <>
