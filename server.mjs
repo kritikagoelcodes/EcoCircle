@@ -32,7 +32,8 @@ if(process.env.ADMIN_EMAIL&&process.env.ADMIN_PASSWORD){if(process.env.ADMIN_PAS
 const rates=new Map(),port=Number(process.env.PORT||5001),production=process.env.NODE_ENV==='production';
 const server=http.createServer(async(req,res)=>{try{
  const origin=process.env.APP_URL||`http://${req.headers.host}`,url=new URL(req.url,origin),headers=new Headers();for(const [k,v]of Object.entries(req.headers))if(v&&!k.startsWith('oai-'))headers.set(k,Array.isArray(v)?v.join(','):v);
- if(!['GET','HEAD'].includes(req.method)&&headers.get('origin')&&headers.get('origin')!==new URL(origin).origin){res.writeHead(403);return res.end('Invalid origin')}
+ const requestOrigin=headers.get('origin');
+ if(!['GET','HEAD'].includes(req.method)&&requestOrigin&&requestOrigin!==new URL(origin).origin){res.writeHead(403,{'content-type':'application/json'});return res.end(JSON.stringify({message:'Invalid origin. Set APP_URL to the exact deployed EcoCircle URL in Render.'}))}
  let chunks=[],size=0;for await(const c of req){size+=c.length;if(size>6*1024*1024){res.writeHead(413);return res.end('Request too large')}chunks.push(c)}const body=Buffer.concat(chunks);
  const cookie=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('eco_session='))?.slice(12)||'';
  const session=cookie?await sessions.findOne({token:digest(cookie),expiresAt:{$gt:new Date()}}):null;if(session)headers.set('oai-authenticated-user-id',session.user);
