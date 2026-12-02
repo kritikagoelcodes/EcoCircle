@@ -5,6 +5,7 @@ const baseLinks = [
   ["Dashboard", "/dashboard"],
   ["Explore", "/explore"],
   ["Recycle", "/recycle"],
+  ["Home services", "/services"],
   ["Marketplace", "/marketplace"],
   ["Community", "/community"],
   ["Impact", "/impact"],
