@@ -1,0 +1,33 @@
+import Business from "./pages/Business";
+import Cart from "./pages/Cart";
+import Orders from "./pages/Orders";
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
+import Explore from "./pages/Explore";
+import Recyclers from "./pages/Recyclers";
+import Workers from "./pages/Workers";
+import Products from "./pages/Products";
+import Marketplace from "./pages/Marketplace";
+import Nearby from "./pages/Nearby";
+import Ideas from "./pages/Ideas";
+import Challenges from "./pages/Challenges";
+import Recycle from "./pages/Recycle";
+import RecyclerProfile from "./pages/RecyclerProfile";
+import Pickup from "./pages/Pickup";
+import Product from "./pages/Product";
+import Community from "./pages/Community";
+import CreatePost from "./pages/CreatePost";
+import Impact from "./pages/Impact";
+import Profile from "./pages/Profile";
+import NotFound from "./pages/NotFound";
+import Admin from "./pages/Admin";
+import Pickups from "./pages/Pickups";
+import Sell from "./pages/Sell";
+import { RequireAuth, RequireAdmin } from "./components/RouteGuards";
+
+export default function App(){return <Routes><Route element={<Layout/>}><Route path="/" element={<Landing/>}/><Route path="/login" element={<Login/>}/><Route path="/signup" element={<Signup/>}/><Route path="/home" element={<Home/>}/><Route path="/explore" element={<Explore/>}/><Route path="/explore/recyclers" element={<Recyclers/>}/><Route path="/services" element={<Workers/>}/><Route path="/explore/workers" element={<Workers/>}/><Route path="/explore/products" element={<Products/>}/><Route path="/explore/nearby" element={<Nearby/>}/><Route path="/explore/ideas" element={<Ideas/>}/><Route path="/explore/challenges" element={<Challenges/>}/><Route path="/recycle" element={<Recycle/>}/><Route path="/recycler/:id" element={<RecyclerProfile/>}/><Route path="/marketplace" element={<Marketplace/>}/><Route path="/product/:id" element={<Product/>}/><Route path="/community" element={<Community/>}/><Route path="/impact" element={<Impact/>}/><Route element={<RequireAuth/>}><Route path="/business" element={<Business/>}/><Route path="/cart" element={<Cart/>}/><Route path="/orders" element={<Orders/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/pickup/:id" element={<Pickup/>}/><Route path="/pickups" element={<Pickups/>}/><Route path="/create-post" element={<CreatePost/>}/><Route path="/sell" element={<Sell/>}/><Route path="/profile" element={<Profile/>}/></Route><Route element={<RequireAdmin/>}><Route path="/admin" element={<Admin/>}/></Route><Route path="*" element={<NotFound/>}/></Route></Routes>}
