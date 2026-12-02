@@ -1,3 +1,4 @@
+import { demo } from "../sampleCatalog";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import api, { errMsg, getUser } from "../api";
@@ -9,8 +10,10 @@ export default function Product() {
   const [p, setP] = useState(null);
   const [error, setError] = useState("");
 
-  useEffect(() => { api.get(`/products/${id}`).then((r) => setP(r.data)).catch((e) => setError(errMsg(e, "Could not load product"))); }, [id]);
+  const sample = demo.find(item => item.id === id);
+  useEffect(() => { if(sample) return; api.get(`/products/${id}`).then((r) => setP(r.data)).catch((e) => setError(errMsg(e, "Could not load product"))); }, [id]);
 
+  if(sample) return <main className="mx-auto max-w-xl px-6 py-12"><Link to="/marketplace">← Marketplace</Link><img className="my-6 w-full rounded-3xl" src={sample.image} alt={sample.name}/><p>Sample product · Patiala</p><h1 className="my-3 text-3xl font-bold">{sample.name}</h1><p>{sample.description}</p><p className="mt-4 font-bold">₹{sample.price}</p></main>;
   if (error) return <main className="mx-auto max-w-xl px-6 py-24 text-center"><div className="text-6xl">🛍️</div><h1 className="mt-4 text-3xl font-black">{error}</h1><Link to="/marketplace" className="mt-6 inline-block rounded-xl bg-emerald-700 px-6 py-3 font-bold text-white">Back to marketplace</Link></main>;
   if (!p) return <main className="px-6 py-24 text-center text-slate-400">Loading…</main>;
 
