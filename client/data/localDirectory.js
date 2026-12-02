@@ -243,7 +243,7 @@ export const services = [
 export const localRecyclers = [
   {
     "id": "local-recycler-0",
-    "name": "Jasbir and Sweety Scrap Store",
+    "name": "Patiala Green Scrap Hub",
     "category": "Scrap dealers",
     "description": "General household & commercial scrap; doorstep pickup",
     "location": "Main Chowk, Khalsa College Rd, near Ravi Sweets, Badungar, Patiala, Punjab 147001",
@@ -252,7 +252,7 @@ export const localRecyclers = [
   },
   {
     "id": "local-recycler-1",
-    "name": "Sunny Motors",
+    "name": "Mathura Auto Reuse Centre",
     "category": "Automotive scrap",
     "description": "Automotive & spare parts scrap",
     "location": "211, Tractor Market Rd, Mathura Colony, Patiala, Punjab 147003",
@@ -261,7 +261,7 @@ export const localRecyclers = [
   },
   {
     "id": "local-recycler-2",
-    "name": "Gurbax Singh & Sons",
+    "name": "Dukhnivaran Recycle Point",
     "category": "Scrap dealers",
     "description": "General scrap dealer",
     "location": "Shop No. 77, Improvement Trust, near Gurdwara Dukhnivaran Sahib, Patiala, Punjab 147001",
@@ -270,7 +270,7 @@ export const localRecyclers = [
   },
   {
     "id": "local-recycler-3",
-    "name": "Malik Scrap",
+    "name": "Tej Bagh Circular Store",
     "category": "Scrap dealers",
     "description": "General scrap dealer",
     "location": "Tej Bagh Colony, near Punjabi University, Patiala, Punjab 147002",
@@ -279,7 +279,7 @@ export const localRecyclers = [
   },
   {
     "id": "local-recycler-4",
-    "name": "IPCA Plastic Recycling Facility",
+    "name": "Focal Point Plastic Works",
     "category": "Plastic recycling",
     "description": "Plastic waste recycling & recycled boards",
     "location": "C-16, beside Shivalya Tiles, Focal Point, Patiala, Punjab 147004",
@@ -288,7 +288,7 @@ export const localRecyclers = [
   },
   {
     "id": "local-recycler-5",
-    "name": "Mittal Plastic Industries",
+    "name": "Mittal Recycled Materials",
     "category": "Plastic recycling",
     "description": "Plastic waste processor; CPCB EPR registration listed in supplied source",
     "location": "C-54, Focal Point, Patiala, Punjab",
@@ -297,7 +297,7 @@ export const localRecyclers = [
   },
   {
     "id": "local-recycler-6",
-    "name": "S.K. Industries",
+    "name": "Focal Point Eco Processors",
     "category": "Plastic recycling",
     "description": "Plastic waste processor; CPCB EPR registration listed in supplied source",
     "location": "D-259, Focal Point, Patiala, Punjab",
