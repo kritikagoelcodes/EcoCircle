@@ -22,6 +22,8 @@ export default function Pickups() {
   }, [isRecycler]);
   useEffect(() => { load(); }, [load]);
 
+  if (!isRecycler) return <main className="mx-auto max-w-3xl px-6 py-16 text-center"><div className="text-5xl">♻️</div><h1 className="mt-5 text-3xl font-black">Pickup requests are for recyclers</h1><p className="mt-3 text-slate-500">Customers can arrange product collection from Orders. Register a recycling business to manage incoming pickup requests.</p><Link to="/orders" className="mt-6 inline-block rounded-xl bg-emerald-700 px-5 py-3 font-bold text-white">View orders</Link></main>;
+
   const setStatus = async (id, status) => {
     try { await api.patch(`/pickups/${id}/status`, { status }); load(); } catch (e) { alert(errMsg(e)); }
   };

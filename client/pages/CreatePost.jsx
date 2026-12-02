@@ -14,7 +14,7 @@ export default function CreatePost() {
 
   const submit = async (e) => {
     e.preventDefault(); setError(""); setBusy(true);
-    try { await api.post("/posts", form); nav("/community"); }
+    try { await api.post("/posts", form); localStorage.setItem('eco_points',String(Number(localStorage.getItem('eco_points')||0)+10)); localStorage.setItem('eco_notification','Your community post earned you 10 EcoPoints.'); nav("/community"); }
     catch (err) { setError(errMsg(err, "Could not publish your post")); }
     finally { setBusy(false); }
   };

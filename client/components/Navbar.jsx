@@ -17,7 +17,7 @@ export default function Navbar() {
   const loggedIn = isLoggedIn();
   const user = getUser();
   const links = [...baseLinks];
-  if (loggedIn) links.push(["Pickups", "/pickups"], ["Orders", "/orders"], ["Cart", "/cart"]);
+  if (loggedIn) links.push(...(["recycler","organization","admin"].includes(user?.accountType)?[["Pickups", "/pickups"]]:[]), ["Orders", "/orders"], ["Cart", "/cart"]);
   if (user?.accountType === "admin") links.push(["🛡️ Admin", "/admin"]);
 
   const logout = () => { localStorage.removeItem("ecocircle_token"); localStorage.removeItem("ecocircle_user"); fetch('/api/auth/logout',{method:'POST'}).then(()=>window.location.assign('/login')); };

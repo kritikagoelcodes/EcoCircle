@@ -79,6 +79,7 @@ export default function Dashboard() {
   const postsCount = Number(user.activity?.posts || 0);
   const pickupsCount = Number(user.activity?.pickups || 0);
   const completedPickups = Number(user.activity?.completedPickups || 0);
+  const ecoPoints = Number(localStorage.getItem('eco_points') || 0);
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-10">
@@ -102,6 +103,7 @@ export default function Dashboard() {
 
       {user.accountType==='admin'&&<section className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6"><h2 className="font-bold">Get your recycling network started</h2><p className="mt-2 text-sm leading-6">Register a business with its real collection details, then verify it in the admin console. You can also create posts, list products and request pickups from this account.</p><div className="mt-4 flex flex-wrap gap-4"><Link to="/business" className="font-bold text-emerald-800">Register a recycler →</Link><Link to="/admin" className="font-bold text-emerald-800">Manage & verify →</Link></div></section>}
       <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard value={`${ecoPoints}`} label="EcoPoints earned" icon="⭐" />
         <StatCard value={`${recycledKg} kg`} label="Waste recycled" icon="♻️" />
         <StatCard value={`${trees}`} label="Trees equivalent" icon="🌳" />
         <StatCard value={`${waterSaved.toLocaleString()} L`} label="Water saved" icon="💧" />
@@ -170,7 +172,7 @@ export default function Dashboard() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Link to="/recycle" className="rounded-2xl border border-slate-200 p-5 hover:border-emerald-200 hover:bg-emerald-50"><b>♻️ Find a recycler</b><p className="mt-1 text-sm text-slate-500">Find a place to recycle your materials.</p></Link>
           <Link to="/create-post" className="rounded-2xl border border-slate-200 p-5 hover:border-emerald-200 hover:bg-emerald-50"><b>📸 Share an action</b><p className="mt-1 text-sm text-slate-500">Inspire the EcoCircle community.</p></Link>
-          <Link to="/pickups" className="rounded-2xl border border-slate-200 p-5 hover:border-emerald-200 hover:bg-emerald-50"><b>🚚 My pickups</b><p className="mt-1 text-sm text-slate-500">Track or manage pickup requests.</p></Link>
+              {['recycler','organization','admin'].includes(user.accountType) && <Link to="/pickups" className="rounded-2xl border border-slate-200 p-5 hover:border-emerald-200 hover:bg-emerald-50"><b>🚚 Pickup requests</b><p className="mt-1 text-sm text-slate-500">Manage collection requests for your recycler.</p></Link>}
           <Link to="/marketplace" className="rounded-2xl border border-slate-200 p-5 hover:border-emerald-200 hover:bg-emerald-50"><b>🛍️ Explore products</b><p className="mt-1 text-sm text-slate-500">Discover products made with sustainability in mind.</p></Link>
         </div>
       </section>
